@@ -15,15 +15,14 @@
   ],
   "notes": "",
   "inferred": {
-    "method": "script-usage-2",
+    "method": "script-usage-3",
     "params": [
       {
         "type": "int",
-        "confidence": 0.98,
-        "samples": 458,
+        "confidence": 1.0,
+        "samples": 452,
         "evidence": {
           "int": 329,
-          "struct pointer": 6,
           "load": 123
         }
       }

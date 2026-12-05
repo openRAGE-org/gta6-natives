@@ -121,9 +121,10 @@ def _cat(name, opnds):
         return 2, [(1, "field" + _width(n))]
     if n == "array_addr":
         return 2, [(1, "address")]
-    # A field store that keeps the object: (object, value) -> object.
+    # A field store: (object, value), a statement. It does not keep the object
+    # (in 93 % of the code that has a single store of unknown effect).
     if n.startswith(("obj_set_", "ptr_set_")) and not n.endswith(("_n", "_ref")):
-        return (3 if n.endswith("_vec") else 2), [(1, "struct_address")]
+        return (3 if n.endswith("_vec") else 2), []
     return None
 
 
@@ -246,8 +247,6 @@ def use_forward(ins, i, slots):
                 return "float_use"
             if ev in ("int_op", "bool_op"):
                 return "int_use"
-            if ev == "struct_address":
-                return "stored"
             return None
         depth += sum(s for s, _ in pushes) - pops
     return None
@@ -266,7 +265,7 @@ def guess_param(ev: Counter, width):
     for k, v in typed.items():
         g = {"float_const": "float", "float_op": "float", "int_const": "int", "int01_const": "int01",
              "int64_const": "int64", "int_op": "int", "bool_op": "bool", "address": "pointer",
-             "struct_address": "struct pointer", "data_const": "string", "vec_const": "vector3",
+             "data_const": "string", "vec_const": "vector3",
              "vec_op": "vector3", "vec_var": "vector3"}.get(k)
         if g is None and k.startswith("native:"):
             g = "native result"
@@ -407,7 +406,7 @@ def main():
             params.append(g or {"type": "unknown", "confidence": 0.0, "samples": 0})
             slot += width
         ret = guess_return(ret_ev[addr], r)
-        inferred = {"method": "script-usage-2", "params": params}
+        inferred = {"method": "script-usage-3", "params": params}
         if ret:
             inferred["returns"] = ret
         n["inferred"] = inferred
