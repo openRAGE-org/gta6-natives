@@ -69,11 +69,11 @@ have to read 6 700 files.
 ## Producing the data
 
 You need your own copy of the game. The scripts are in
-`pack/story000/story000_script.rpf`; extract them with OpenRAGE (a version
+`pack/story000/story000_script.rpf` (a virtual path in OpenRAGE); extract them with OpenRAGE (a version
 with GTA VI script support) into a folder **outside this repository**:
 
 ```bash
-openrage extract <game dir>/pack/story000/story000_script.rpf --out ~/gta6-scripts
+openrage extract --expand-archives pack/story000/story000_script.rpf -o ~/gta6-scripts
 ```
 
 Then (Python 3, no packages):
