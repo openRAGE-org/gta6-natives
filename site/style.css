@@ -153,3 +153,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .small { font-size: 0.88rem; }
 .mini td { vertical-align: top; }
 .mini td:nth-child(3) { white-space: nowrap; }
+
+.hook-note { margin: 1rem 0 0; color: var(--text-muted); font-size: 0.95rem; }
+.hook-note .tag { display: inline-block; margin-right: 0.35rem; padding: 0.05rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: var(--accent); border: 1px solid currentColor; }
+@media (max-width: 760px) { .site-nav li:nth-child(2) { display: none; } }
