@@ -94,9 +94,15 @@
     </div>
 
     <nav class="pager" aria-label="Pages">
-      <button type="button" id="prev">Previous</button>
-      <span id="page-info"></span>
-      <button type="button" id="next">Next</button>
+      <button type="button" id="first" aria-label="First page">&#xab; First</button>
+      <button type="button" id="prev" aria-label="Previous page">&#x2039; Previous</button>
+      <form id="page-form" class="page-jump">
+        <label for="page-input">Page</label>
+        <input id="page-input" type="number" min="1" value="1" inputmode="numeric">
+        <span id="page-total"></span>
+      </form>
+      <button type="button" id="next" aria-label="Next page">Next &#x203a;</button>
+      <button type="button" id="last" aria-label="Last page">Last &#xbb;</button>
     </nav>
 
     <section class="about" id="about">
@@ -111,8 +117,11 @@
   </main>
 
   <aside id="detail" class="panel" aria-labelledby="d-title" hidden>
-    <button type="button" class="close" id="detail-close" aria-label="Close details">&#xd7;</button>
-    <div id="detail-body"></div>
+    <div class="panel-resize" id="panel-resize" role="separator" aria-orientation="vertical" aria-label="Resize the details panel" tabindex="0"></div>
+    <div class="panel-inner" id="panel-inner">
+      <button type="button" class="close" id="detail-close" aria-label="Close details">&#xd7;</button>
+      <div id="detail-body"></div>
+    </div>
   </aside>
 
   <footer class="site-footer">
