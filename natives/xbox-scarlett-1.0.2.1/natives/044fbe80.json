@@ -13,5 +13,16 @@
       "calls": 1
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [],
+    "returns": {
+      "type": "unknown",
+      "samples": 1,
+      "evidence": {
+        "stored": 1
+      }
+    }
+  }
 }

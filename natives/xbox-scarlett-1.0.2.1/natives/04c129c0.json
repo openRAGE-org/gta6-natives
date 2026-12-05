@@ -13,5 +13,95 @@
       "calls": 8
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 6,
+        "evidence": {
+          "struct pointer": 6
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 6,
+        "slots": 2,
+        "evidence": {
+          "vector3": 6
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 6,
+        "evidence": {
+          "int": 5,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 6,
+        "evidence": {
+          "int": 5,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 6,
+        "evidence": {
+          "int": 5,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 6,
+        "evidence": {
+          "int": 5,
+          "int01": 1
+        }
+      },
+      {
+        "type": "16-byte value",
+        "confidence": 0.0,
+        "samples": 4,
+        "slots": 2,
+        "evidence": {
+          "load": 4
+        }
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 6,
+        "evidence": {
+          "load": 6
+        }
+      },
+      {
+        "type": "float",
+        "confidence": 1.0,
+        "samples": 8,
+        "evidence": {
+          "float": 8
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 5,
+      "evidence": {
+        "stored": 5
+      }
+    }
+  }
 }

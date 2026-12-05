@@ -13,5 +13,34 @@
       "calls": 11
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 11,
+        "evidence": {
+          "load": 11
+        }
+      },
+      {
+        "type": "pointer",
+        "confidence": 1.0,
+        "samples": 11,
+        "evidence": {
+          "pointer": 11
+        }
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 11,
+        "evidence": {
+          "load": 11
+        }
+      }
+    ]
+  }
 }

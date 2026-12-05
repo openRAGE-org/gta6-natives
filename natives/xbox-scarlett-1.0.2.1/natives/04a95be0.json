@@ -13,5 +13,90 @@
       "calls": 165
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 4,
+        "evidence": {
+          "struct pointer": 4
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 13,
+        "evidence": {
+          "struct pointer": 13
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 23,
+        "evidence": {
+          "struct pointer": 23
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 38,
+        "evidence": {
+          "struct pointer": 38
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 54,
+        "evidence": {
+          "struct pointer": 54
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 76,
+        "evidence": {
+          "struct pointer": 76
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 87,
+        "evidence": {
+          "struct pointer": 87
+        }
+      },
+      {
+        "type": "48-byte value",
+        "confidence": 0.0,
+        "samples": 163,
+        "slots": 6,
+        "evidence": {
+          "load": 163
+        }
+      }
+    ]
+  }
 }

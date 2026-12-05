@@ -13,5 +13,112 @@
       "calls": 10
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "native result",
+        "confidence": 0.67,
+        "samples": 8,
+        "from": "0x04bcbff0",
+        "from_share": 0.5,
+        "evidence": {
+          "native result": 2,
+          "int01": 1,
+          "load": 5
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 8,
+        "slots": 2,
+        "evidence": {
+          "vector3": 8
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 10,
+        "slots": 2,
+        "evidence": {
+          "vector3": 10
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 10,
+        "evidence": {
+          "int": 9,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 10,
+        "evidence": {
+          "int": 10
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 10,
+        "evidence": {
+          "int": 10
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 10,
+        "evidence": {
+          "int": 10
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 10,
+        "evidence": {
+          "int01": 9,
+          "int": 1
+        }
+      },
+      {
+        "type": "bool",
+        "confidence": 1.0,
+        "samples": 10,
+        "evidence": {
+          "int01": 10
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 10,
+      "evidence": {
+        "dropped": 10
+      }
+    }
+  }
 }

@@ -13,5 +13,23 @@
       "calls": 99846
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [],
+    "returns": {
+      "type": "16-byte value",
+      "samples": 40744,
+      "confidence": 0.99,
+      "passed_to": {
+        "native": "0x03c09d00",
+        "slot": 0,
+        "calls": 5528
+      },
+      "evidence": {
+        "argument": 40461,
+        "vec_use": 283
+      }
+    }
+  }
 }

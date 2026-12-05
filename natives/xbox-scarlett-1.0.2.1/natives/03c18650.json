@@ -13,5 +13,46 @@
       "calls": 90
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "struct pointer",
+        "confidence": 0.96,
+        "samples": 78,
+        "evidence": {
+          "struct pointer": 75,
+          "native result": 3
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 90,
+        "slots": 2,
+        "evidence": {
+          "vector3": 90
+        }
+      },
+      {
+        "type": "bool",
+        "confidence": 1.0,
+        "samples": 90,
+        "evidence": {
+          "int01": 64,
+          "load": 26
+        }
+      }
+    ],
+    "returns": {
+      "type": "bool",
+      "samples": 89,
+      "confidence": 0.99,
+      "evidence": {
+        "bool_use": 88,
+        "vec_use": 1
+      }
+    }
+  }
 }

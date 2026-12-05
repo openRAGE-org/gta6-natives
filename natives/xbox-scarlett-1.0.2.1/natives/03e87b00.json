@@ -13,5 +13,36 @@
       "calls": 4
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 4,
+        "from": "0x04500a90",
+        "from_share": 1.0,
+        "evidence": {
+          "native result": 1,
+          "load": 3
+        }
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 4,
+        "evidence": {
+          "load": 4
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 3,
+      "evidence": {
+        "stored": 3
+      }
+    }
+  }
 }

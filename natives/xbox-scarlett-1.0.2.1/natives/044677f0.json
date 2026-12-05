@@ -13,5 +13,34 @@
       "calls": 2581
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 2548,
+        "evidence": {
+          "int": 2481,
+          "struct pointer": 3,
+          "native result": 1,
+          "load": 63
+        }
+      }
+    ],
+    "returns": {
+      "type": "16-byte value",
+      "samples": 237,
+      "confidence": 1.0,
+      "passed_to": {
+        "native": "0x044689e0",
+        "slot": 0,
+        "calls": 86
+      },
+      "evidence": {
+        "argument": 237
+      }
+    }
+  }
 }

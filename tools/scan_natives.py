@@ -137,7 +137,7 @@ def main():
             "shapes": [{"args": x, "returns": y, "calls": c} for (x, y), c in sh.most_common()],
             "notes": "",
         }
-        for field in ("name", "params", "notes", "return_type"):
+        for field in ("name", "params", "notes", "return_type", "inferred"):
             if key in old and field in old[key]:
                 entry[field] = old[key][field]
         natives.append(entry)

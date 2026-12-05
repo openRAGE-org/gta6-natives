@@ -13,5 +13,37 @@
       "calls": 41
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 41,
+        "evidence": {
+          "int": 38,
+          "int01": 3
+        }
+      },
+      {
+        "type": "bool",
+        "confidence": 1.0,
+        "samples": 41,
+        "evidence": {
+          "int01": 41
+        }
+      }
+    ]
+  }
 }

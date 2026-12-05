@@ -13,5 +13,40 @@
       "calls": 388
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "bool",
+        "confidence": 1.0,
+        "samples": 388,
+        "evidence": {
+          "int01": 8,
+          "load": 380
+        }
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 388,
+        "evidence": {
+          "load": 388
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 127,
+      "passed_to": {
+        "native": "0x03e85480",
+        "slot": 0,
+        "calls": 83
+      },
+      "evidence": {
+        "argument": 125,
+        "stored": 2
+      }
+    }
+  }
 }

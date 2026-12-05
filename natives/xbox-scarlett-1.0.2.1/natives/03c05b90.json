@@ -13,5 +13,105 @@
       "calls": 322
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "16-byte value",
+        "confidence": 0.0,
+        "samples": 5,
+        "slots": 2,
+        "evidence": {
+          "load": 5
+        }
+      },
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 6,
+        "slots": 2,
+        "from": "0x04467610",
+        "from_share": 1.0,
+        "evidence": {
+          "native result": 5,
+          "load": 1
+        }
+      },
+      {
+        "type": "native result",
+        "confidence": 0.12,
+        "samples": 266,
+        "from": "0x03c09b00",
+        "from_share": 0.62,
+        "evidence": {
+          "int01": 199,
+          "native result": 32,
+          "int": 28,
+          "load": 7
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 0.96,
+        "samples": 268,
+        "slots": 2,
+        "evidence": {
+          "vector3": 258,
+          "native result": 10
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 0.98,
+        "samples": 303,
+        "slots": 2,
+        "evidence": {
+          "vector3": 298,
+          "native result": 5
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 322,
+        "evidence": {
+          "int": 322
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 322,
+        "evidence": {
+          "int": 322
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 322,
+        "evidence": {
+          "int": 322
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 322,
+        "evidence": {
+          "int": 322
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 322,
+        "evidence": {
+          "int": 312,
+          "int01": 10
+        }
+      }
+    ]
+  }
 }

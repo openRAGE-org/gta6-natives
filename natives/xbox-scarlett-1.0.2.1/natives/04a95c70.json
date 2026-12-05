@@ -13,5 +13,154 @@
       "calls": 102
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 1,
+        "evidence": {
+          "struct pointer": 1
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 1,
+        "evidence": {
+          "struct pointer": 1
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 1,
+        "evidence": {
+          "struct pointer": 1
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 1,
+        "evidence": {
+          "struct pointer": 1
+        }
+      },
+      {
+        "type": "16-byte value",
+        "confidence": 0.0,
+        "samples": 101,
+        "slots": 2,
+        "evidence": {
+          "load": 101
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 102,
+        "evidence": {
+          "int": 102
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 102,
+        "evidence": {
+          "int": 102
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 102,
+        "evidence": {
+          "int": 102
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 102,
+        "evidence": {
+          "int": 102
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 102,
+        "evidence": {
+          "int": 102
+        }
+      },
+      {
+        "type": "bool",
+        "confidence": 1.0,
+        "samples": 102,
+        "evidence": {
+          "int01": 102
+        }
+      }
+    ]
+  }
 }

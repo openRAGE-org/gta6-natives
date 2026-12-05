@@ -13,5 +13,83 @@
       "calls": 7
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 3,
+        "slots": 2,
+        "evidence": {
+          "vector3": 3
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 5,
+        "slots": 2,
+        "evidence": {
+          "vector3": 5
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 0.6,
+        "samples": 5,
+        "slots": 2,
+        "evidence": {
+          "vector3": 3,
+          "native result": 2
+        }
+      },
+      {
+        "type": "native result",
+        "confidence": 0.67,
+        "samples": 6,
+        "from": "0x03c191b0",
+        "from_share": 1.0,
+        "evidence": {
+          "native result": 2,
+          "int": 1,
+          "load": 3
+        }
+      },
+      {
+        "type": "pointer",
+        "confidence": 1.0,
+        "samples": 6,
+        "evidence": {
+          "pointer": 6
+        }
+      },
+      {
+        "type": "pointer",
+        "confidence": 1.0,
+        "samples": 6,
+        "evidence": {
+          "pointer": 6
+        }
+      },
+      {
+        "type": "pointer",
+        "confidence": 1.0,
+        "samples": 6,
+        "evidence": {
+          "pointer": 6
+        }
+      }
+    ],
+    "returns": {
+      "type": "bool",
+      "samples": 4,
+      "confidence": 1.0,
+      "evidence": {
+        "bool_use": 3,
+        "dropped": 1
+      }
+    }
+  }
 }

@@ -13,5 +13,99 @@
       "calls": 104
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 25,
+        "evidence": {
+          "struct pointer": 25
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 33,
+        "evidence": {
+          "struct pointer": 33
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 33,
+        "evidence": {
+          "struct pointer": 33
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 34,
+        "evidence": {
+          "struct pointer": 34
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 34,
+        "evidence": {
+          "struct pointer": 34
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 34,
+        "evidence": {
+          "struct pointer": 34
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 34,
+        "evidence": {
+          "struct pointer": 34
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 36,
+        "evidence": {
+          "struct pointer": 36
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 36,
+        "evidence": {
+          "struct pointer": 36
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 41,
+        "evidence": {
+          "struct pointer": 41
+        }
+      },
+      {
+        "type": "48-byte value",
+        "confidence": 0.0,
+        "samples": 76,
+        "slots": 6,
+        "evidence": {
+          "load": 76
+        }
+      }
+    ]
+  }
 }

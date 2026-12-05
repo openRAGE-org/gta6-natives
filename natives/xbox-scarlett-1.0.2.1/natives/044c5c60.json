@@ -13,5 +13,91 @@
       "calls": 138
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "16-byte value",
+        "confidence": 0.0,
+        "samples": 14,
+        "slots": 2,
+        "evidence": {
+          "load": 14
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 0.92,
+        "samples": 52,
+        "slots": 2,
+        "evidence": {
+          "vector3": 48,
+          "native result": 4
+        }
+      },
+      {
+        "type": "native result",
+        "confidence": 0.81,
+        "samples": 124,
+        "slots": 2,
+        "from": "0x03c09d00",
+        "from_share": 1.0,
+        "evidence": {
+          "native result": 100,
+          "vector3": 24
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.94,
+        "samples": 105,
+        "evidence": {
+          "int": 95,
+          "float": 6,
+          "load": 4
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.96,
+        "samples": 110,
+        "evidence": {
+          "int": 100,
+          "float": 4,
+          "int01": 1,
+          "load": 5
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 138,
+        "evidence": {
+          "int": 136,
+          "int01": 1,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 137,
+        "evidence": {
+          "int": 136,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 137,
+        "evidence": {
+          "int": 81,
+          "int01": 5,
+          "load": 51
+        }
+      }
+    ]
+  }
 }

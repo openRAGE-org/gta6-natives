@@ -13,5 +13,36 @@
       "calls": 12
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 7,
+        "evidence": {
+          "struct pointer": 1,
+          "load": 6
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 0.8,
+        "samples": 10,
+        "slots": 2,
+        "evidence": {
+          "vector3": 8,
+          "native result": 2
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 12,
+      "evidence": {
+        "dropped": 12
+      }
+    }
+  }
 }

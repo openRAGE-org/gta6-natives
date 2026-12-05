@@ -13,5 +13,48 @@
       "calls": 267
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 180,
+        "slots": 2,
+        "from": "0x04467430",
+        "from_share": 0.77,
+        "evidence": {
+          "native result": 120,
+          "load": 60
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 267,
+        "evidence": {
+          "int": 241,
+          "int01": 17,
+          "load": 9
+        }
+      }
+    ],
+    "returns": {
+      "type": "vector3",
+      "samples": 207,
+      "confidence": 1.0,
+      "passed_to": {
+        "native": "0x03c0ccf0",
+        "slot": 2,
+        "calls": 101
+      },
+      "evidence": {
+        "argument": 144,
+        "stored": 48,
+        "vec_use": 14,
+        "dropped": 1
+      }
+    }
+  }
 }

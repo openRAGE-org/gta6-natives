@@ -13,5 +13,41 @@
       "calls": 9
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 9,
+        "evidence": {
+          "load": 9
+        }
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 9,
+        "evidence": {
+          "load": 9
+        }
+      },
+      {
+        "type": "float",
+        "confidence": 1.0,
+        "samples": 9,
+        "evidence": {
+          "float": 9
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 9,
+      "evidence": {
+        "stored": 9
+      }
+    }
+  }
 }

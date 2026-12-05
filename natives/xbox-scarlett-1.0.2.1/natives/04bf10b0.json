@@ -13,5 +13,80 @@
       "calls": 26
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 15,
+        "slots": 2,
+        "from": "0x04504480",
+        "from_share": 1.0,
+        "evidence": {
+          "native result": 10,
+          "load": 5
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.83,
+        "samples": 19,
+        "evidence": {
+          "int": 10,
+          "struct pointer": 2,
+          "load": 7
+        }
+      },
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 22,
+        "slots": 2,
+        "from": "0x04467b80",
+        "from_share": 1.0,
+        "evidence": {
+          "native result": 14,
+          "load": 8
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 26,
+        "evidence": {
+          "int01": 14,
+          "int": 12
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 26,
+        "evidence": {
+          "int": 25,
+          "int01": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 26,
+        "evidence": {
+          "int01": 21,
+          "int": 5
+        }
+      }
+    ],
+    "returns": {
+      "type": "bool",
+      "samples": 26,
+      "confidence": 1.0,
+      "evidence": {
+        "dropped": 25,
+        "bool_use": 1
+      }
+    }
+  }
 }
