@@ -13,5 +13,23 @@
       "calls": 31
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [],
+    "returns": {
+      "type": "vector3",
+      "samples": 20,
+      "confidence": 0.7,
+      "passed_to": {
+        "native": "0x03cd6730",
+        "slot": 1,
+        "calls": 2
+      },
+      "evidence": {
+        "vec_use": 14,
+        "argument": 6
+      }
+    }
+  }
 }

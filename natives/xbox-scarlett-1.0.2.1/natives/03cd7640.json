@@ -13,5 +13,28 @@
       "calls": 16
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "pointer",
+        "confidence": 1.0,
+        "samples": 16,
+        "evidence": {
+          "pointer": 16
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 16,
+        "evidence": {
+          "int01": 5,
+          "int": 4,
+          "load": 7
+        }
+      }
+    ]
+  }
 }

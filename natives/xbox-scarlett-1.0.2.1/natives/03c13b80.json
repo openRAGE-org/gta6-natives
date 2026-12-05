@@ -13,5 +13,34 @@
       "calls": 192
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 50,
+        "slots": 2,
+        "from": "0x04504480",
+        "from_share": 0.56,
+        "evidence": {
+          "native result": 25,
+          "load": 25
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.56,
+        "samples": 109,
+        "evidence": {
+          "int": 23,
+          "native result": 11,
+          "float": 8,
+          "int01": 1,
+          "load": 66
+        }
+      }
+    ]
+  }
 }

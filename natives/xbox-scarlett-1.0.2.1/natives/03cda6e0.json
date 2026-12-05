@@ -13,5 +13,9 @@
       "calls": 78
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": []
+  }
 }

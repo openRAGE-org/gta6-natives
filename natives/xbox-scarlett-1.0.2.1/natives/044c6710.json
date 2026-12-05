@@ -13,5 +13,75 @@
       "calls": 21
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 20,
+        "evidence": {
+          "int": 20
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.95,
+        "samples": 20,
+        "evidence": {
+          "int": 19,
+          "float": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 20,
+        "evidence": {
+          "int": 9,
+          "load": 11
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.82,
+        "samples": 20,
+        "evidence": {
+          "int": 14,
+          "float": 3,
+          "load": 3
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 21,
+        "evidence": {
+          "int01": 14,
+          "int": 7
+        }
+      }
+    ]
+  }
 }

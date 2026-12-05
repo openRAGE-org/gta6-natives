@@ -61,9 +61,10 @@ site/                           the website (plain HTML/CSS/JS, no build step)
 | `scripts` | number of scripts that call it | scanner |
 | `shapes` | every `(args, returns)` pair seen, with its count (one entry if consistent) | scanner |
 | `notes` | free text | by hand |
+| `inferred` | guessed types per parameter and of the result, with confidence and evidence counts (see below) | `infer_types.py` |
 
 Re-running the scanner updates the counted fields and **keeps** `name`,
-`return_type`, `params` and `notes`. `index.json` repeats the columns
+`return_type`, `params`, `notes` and `inferred`. `index.json` repeats the columns
 `address, name, args, returns, calls, scripts` as arrays, so a website does not
 have to read 6 700 files.
 
@@ -83,7 +84,24 @@ Then (Python 3, no packages):
 python3 -I tools/scan_natives.py --scripts ~/gta6-scripts --build builds/xbox-scarlett-1.0.2.1.toml
 python3 -I tools/verify_exe.py --exe <game dir>/game_scarlett_master.exe --build-id xbox-scarlett-1.0.2.1
 python3 -I tools/analyze.py --build-id xbox-scarlett-1.0.2.1
+python3 -I tools/infer_types.py --scripts ~/gta6-scripts --build-id xbox-scarlett-1.0.2.1
 ```
+
+### Inferred types
+
+The script stores no types. `tools/infer_types.py` guesses them from usage: for
+every call it reads the instructions before it backwards, one expression per
+argument, and notes what made each value (a float or integer constant, a
+comparison, the address of a variable, a text constant, a vector, the result of
+another native, ...), and after the call how the result is used (as a
+condition, in float maths, passed to another native, ...). Counted over all
+calls this gives `inferred.params[i] = { type, confidence, samples, evidence }`
+(`slots: 2` for a 16-byte value; `from` names the native whose result is
+passed most often) and `inferred.returns`. About 80 % of the calls are read
+completely; values loaded from variables carry no type and count only as
+`load`. Two findings: many natives exchange **16-byte values** (two slots),
+which looks like handles of 16 bytes, and vectors also take two slots.
+These are guesses: hand-written `params` and `return_type` always win.
 
 `tools/opcodes.json` is the opcode table (name and operand kinds by number)
 from OpenRAGE's `script6/opcodes.rs`; the scanner needs it for the instruction

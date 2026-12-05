@@ -13,5 +13,130 @@
       "calls": 19
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "16-byte value",
+        "confidence": 0.0,
+        "samples": 2,
+        "slots": 2,
+        "evidence": {
+          "load": 2
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 11,
+        "slots": 2,
+        "evidence": {
+          "vector3": 11
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 0.82,
+        "samples": 17,
+        "slots": 2,
+        "evidence": {
+          "vector3": 14,
+          "native result": 3
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 19,
+        "evidence": {
+          "int": 19
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 19,
+        "evidence": {
+          "int": 19
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 19,
+        "evidence": {
+          "int": 19
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 19,
+        "evidence": {
+          "int": 19
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 19,
+        "evidence": {
+          "int": 19
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 19,
+        "evidence": {
+          "int": 19
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 19,
+        "evidence": {
+          "int": 19
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 19,
+        "evidence": {
+          "int": 19
+        }
+      },
+      {
+        "type": "bool",
+        "confidence": 1.0,
+        "samples": 19,
+        "evidence": {
+          "int01": 19
+        }
+      }
+    ]
+  }
 }

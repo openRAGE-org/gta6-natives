@@ -13,5 +13,83 @@
       "calls": 1116
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 786,
+        "slots": 2,
+        "from": "0x04467430",
+        "from_share": 0.84,
+        "evidence": {
+          "native result": 210,
+          "load": 576
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1041,
+        "evidence": {
+          "int": 974,
+          "int01": 1,
+          "load": 66
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1098,
+        "evidence": {
+          "int": 1091,
+          "int01": 3,
+          "load": 4
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1108,
+        "evidence": {
+          "int": 1102,
+          "bool": 1,
+          "int01": 1,
+          "load": 4
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1113,
+        "evidence": {
+          "int": 1102,
+          "int01": 5,
+          "struct pointer": 5,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.99,
+        "samples": 1116,
+        "evidence": {
+          "int": 1097,
+          "int01": 11,
+          "float": 8
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1116,
+        "evidence": {
+          "int01": 1104,
+          "int": 12
+        }
+      }
+    ]
+  }
 }

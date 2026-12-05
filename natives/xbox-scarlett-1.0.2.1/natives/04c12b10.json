@@ -13,5 +13,106 @@
       "calls": 14
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 2,
+        "evidence": {
+          "struct pointer": 2
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 2,
+        "evidence": {
+          "struct pointer": 2
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "struct pointer": 3
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "struct pointer": 3
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "struct pointer": 3
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "struct pointer": 3
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "struct pointer": 3
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 4,
+        "evidence": {
+          "struct pointer": 4
+        }
+      },
+      {
+        "type": "48-byte value",
+        "confidence": 0.0,
+        "samples": 4,
+        "slots": 6,
+        "evidence": {
+          "load": 4
+        }
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 14,
+        "evidence": {
+          "load": 14
+        }
+      },
+      {
+        "type": "float",
+        "confidence": 1.0,
+        "samples": 14,
+        "evidence": {
+          "float": 14
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 6,
+      "evidence": {
+        "stored": 6
+      }
+    }
+  }
 }

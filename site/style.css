@@ -134,3 +134,9 @@ dialog h3 { font-size: 1rem; margin: 1.25rem 0 0.4rem; }
   .site-nav li:first-child { display: none; }
   .natives th, .natives td { padding: 0.45rem 0.6rem; }
 }
+
+.natives td.sig { color: var(--text-muted); font-size: 0.85rem; max-width: 22rem; overflow: hidden; text-overflow: ellipsis; }
+.badge { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0.05rem 0.45rem; vertical-align: middle; }
+.small { font-size: 0.88rem; }
+.mini td { vertical-align: top; }
+.mini td:nth-child(3) { white-space: nowrap; }

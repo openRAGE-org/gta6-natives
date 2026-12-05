@@ -13,5 +13,31 @@
       "calls": 5650
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 60,
+        "evidence": {
+          "load": 60
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 5554,
+      "passed_to": {
+        "native": "0x044653d0",
+        "slot": 1,
+        "calls": 1
+      },
+      "evidence": {
+        "stored": 5553,
+        "argument": 1
+      }
+    }
+  }
 }

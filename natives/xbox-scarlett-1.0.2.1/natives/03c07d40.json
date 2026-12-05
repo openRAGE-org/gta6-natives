@@ -13,5 +13,132 @@
       "calls": 3
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 2,
+        "evidence": {
+          "load": 2
+        }
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 2,
+        "evidence": {
+          "load": 2
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 2,
+        "evidence": {
+          "int": 2
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 2,
+        "evidence": {
+          "int": 2
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 2,
+        "evidence": {
+          "int": 2
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 2,
+        "evidence": {
+          "int": 2
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 2,
+        "evidence": {
+          "int": 2
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 2,
+        "evidence": {
+          "int": 2
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "int": 3
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "int": 3
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "int": 3
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "int": 3
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "int": 2,
+          "int01": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "int": 2,
+          "load": 1
+        }
+      },
+      {
+        "type": "float",
+        "confidence": 1.0,
+        "samples": 3,
+        "evidence": {
+          "float": 3
+        }
+      }
+    ]
+  }
 }

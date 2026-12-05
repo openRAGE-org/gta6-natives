@@ -34,7 +34,7 @@ function readQuery() {
   const s = p.get("sort");
   if (s) {
     const [key, dir] = s.split(":");
-    if (["address", "name", "args", "returns", "calls", "scripts"].includes(key)) state.sort = { key, dir: dir === "asc" ? 1 : -1 };
+    if (["address", "name", "args", "returns", "calls", "scripts", "sig"].includes(key)) state.sort = { key, dir: dir === "asc" ? 1 : -1 };
   }
   return p;
 }
@@ -93,7 +93,8 @@ function update(resetPage) {
     if (fn === "named" && !r.name) return false;
     if (fn === "unnamed" && r.name) return false;
     if (!q) return true;
-    return r.address.slice(2).includes(hex) || (r.name && r.name.toLowerCase().includes(q));
+    return r.address.slice(2).includes(hex) || (r.name && r.name.toLowerCase().includes(q))
+      || (q.includes("(") || q.includes("->")) && r.sig && r.sig.toLowerCase().includes(q);
   });
   const { key, dir } = state.sort;
   state.view.sort((a, b) => {
@@ -119,11 +120,12 @@ function render() {
   $("rows").innerHTML = slice.map((r) => `<tr data-address="${r.address}">
       <td><a href="#${r.address}">${r.address}</a></td>
       <td>${r.name ? `<span class="name">${esc(r.name)}</span>` : `<span class="unnamed">unknown</span>`}</td>
+      <td class="mono sig">${esc(r.sig || "")}</td>
       <td class="num">${r.args}</td>
       <td class="num">${r.returns}</td>
       <td class="num">${fmt.format(r.calls)}</td>
       <td class="num">${fmt.format(r.scripts)}</td>
-    </tr>`).join("") || `<tr><td colspan="6" class="muted">No native matches.</td></tr>`;
+    </tr>`).join("") || `<tr><td colspan="7" class="muted">No native matches.</td></tr>`;
   $("result-line").textContent = state.view.length === state.rows.length
     ? `${fmt.format(state.rows.length)} natives`
     : `${fmt.format(state.view.length)} of ${fmt.format(state.rows.length)} natives`;
@@ -133,15 +135,72 @@ function render() {
 }
 
 // ---- Detail view
+// How an inferred type is written in a signature. "?" marks a weak guess.
+function ctype(t, slots) {
+  const map = { int: "int", bool: "BOOL", float: "float", int64: "int64", pointer: "Any*", "struct pointer": "struct*",
+    string: "const char*", vector3: "Vector3", unknown: "Any" };
+  if (map[t]) return map[t];
+  if (t === "native result") return slots > 1 ? `Any${8 * slots}` : "Any";
+  const m = /^(\d+)-byte value$/.exec(t);
+  return m ? `Any${m[1]}` : "Any";
+}
+
+function inferredParams(n) {
+  return n.inferred?.params || [];
+}
+
+// One line per signature: hand-written fields win, the rest comes from the guesses.
 function signature(n) {
-  const ret = n.return_type || (n.returns === 0 ? "void" : n.returns === 1 ? "any" : `any[${n.returns}]`);
+  const inf = n.inferred || {};
+  let ret = n.return_type;
+  if (!ret) {
+    if (n.returns === 0) ret = "void";
+    else if (inf.returns && inf.returns.type !== "unknown") ret = ctype(inf.returns.type, n.returns) + ((inf.returns.confidence ?? 1) < 0.8 ? "?" : "");
+    else ret = n.returns === 1 ? "Any" : `Any${8 * n.returns}`;
+  }
   const name = n.name || `NATIVE_${n.address.slice(2).toUpperCase()}`;
   const params = [];
-  for (let i = 0; i < n.args; i++) {
-    const p = n.params?.[i];
-    params.push(p ? `${p.type || "any"} ${p.name || "p" + i}` : `any p${i}`);
+  if (n.params?.length) {
+    n.params.forEach((p, i) => params.push(`${p.type || "Any"} ${p.name || "p" + i}`));
+  } else if (inferredParams(n).length) {
+    inferredParams(n).forEach((p, i) => params.push(`${ctype(p.type, p.slots || 1)}${p.type !== "unknown" && p.confidence < 0.8 ? "?" : ""} p${i}`));
+  } else {
+    for (let i = 0; i < n.args; i++) params.push(`Any p${i}`);
   }
   return `${ret} ${name}(${params.join(", ")});`;
+}
+
+const EVIDENCE = {
+  int: "integer constant or operation", int01: "the constant 0 or 1", bool: "comparison or logical operation",
+  float: "float constant or operation", int64: "64-bit constant", pointer: "address of a variable",
+  "struct pointer": "address of a structure that was just filled", string: "text constant",
+  vector3: "vector constant, variable or operation", "native result": "the result of another native",
+  load: "a variable or field (says nothing about the type)",
+  float_use: "used in float operations", int_use: "used in integer operations", bool_use: "used as a condition",
+  vec_use: "used as a vector", argument: "passed to another native", stored: "stored in a variable", dropped: "ignored",
+};
+
+function evidenceText(ev) {
+  return Object.entries(ev || {}).map(([k, v]) => `${fmt.format(v)} × ${EVIDENCE[k] || k}`).join("; ");
+}
+
+function inferredBlock(n) {
+  const inf = n.inferred;
+  if (!inf) return "";
+  const pct = (c) => `${Math.round((c ?? 0) * 100)} %`;
+  const rows = inf.params.map((p, i) => `<tr>
+      <td>${i}</td>
+      <td class="mono">${esc(ctype(p.type, p.slots || 1))}</td>
+      <td>${p.type === "unknown" ? "–" : pct(p.confidence)}</td>
+      <td>${p.from ? `from <a class="mono" href="#${p.from}">${p.from}</a> (${pct(p.from_share)})<br>` : ""}<span class="muted">${esc(evidenceText(p.evidence)) || "no calls read"}</span></td>
+    </tr>`).join("");
+  const r = inf.returns;
+  const ret = r ? `<p><strong>Result:</strong> <span class="mono">${esc(ctype(r.type, n.returns))}</span>${r.confidence != null && r.type !== "unknown" ? ` (${pct(r.confidence)})` : ""}${
+      r.passed_to ? ` · most often passed to <a class="mono" href="#${r.passed_to.native}">${r.passed_to.native}</a> as argument ${r.passed_to.slot}` : ""}<br><span class="muted">${esc(evidenceText(r.evidence)) || "no use read"}</span></p>` : "";
+  return `<h3>Inferred from usage <span class="badge">guess</span></h3>
+    <p class="muted small">Read from what the scripts pass and how they use the result. Not checked by a person.</p>
+    ${inf.params.length ? `<table class="mini"><thead><tr><th>#</th><th>Type</th><th>Sure</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table>` : ""}
+    ${ret}`;
 }
 
 async function openDetail(address) {
@@ -161,7 +220,7 @@ async function openDetail(address) {
     ? `<table class="mini"><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Notes</th></tr></thead><tbody>${
         n.params.map((p, i) => `<tr><td>${i}</td><td class="mono">${esc(p.name || "")}</td><td class="mono">${esc(p.type || "")}</td><td>${esc(p.notes || "")}</td></tr>`).join("")
       }</tbody></table>`
-    : `<p class="muted">No parameters described yet. The script only tells that ${n.args} argument slot${n.args === 1 ? "" : "s"} (8 bytes each) ${n.args === 1 ? "is" : "are"} passed; a vector or struct takes several slots.</p>`;
+    : `<p class="muted">Not described by hand yet. The script itself only tells that ${n.args} argument slot${n.args === 1 ? "" : "s"} (8 bytes each) ${n.args === 1 ? "is" : "are"} passed; a vector or a 16-byte value takes two.</p>`;
   const shapes = n.shapes.length > 1
     ? `<h3>Shapes seen</h3><table class="mini"><thead><tr><th>Args</th><th>Returns</th><th>Calls</th></tr></thead><tbody>${
         n.shapes.map((s) => `<tr><td>${s.args}</td><td>${s.returns}</td><td>${fmt.format(s.calls)}</td></tr>`).join("")}</tbody></table>`
@@ -171,6 +230,7 @@ async function openDetail(address) {
     <h2 id="d-title">${n.name ? esc(n.name) : esc(n.address)}</h2>
     <p class="sub">${n.name ? `<span class="mono">${esc(n.address)}</span> · ` : "Name unknown · "}build <code>${esc(state.build)}</code></p>
     <div class="signature">${esc(signature(n))}</div>
+    ${!n.params?.length && n.inferred ? `<p class="muted small">Types in the signature are inferred; “?” marks a weak guess.</p>` : ""}
     <h3>Facts from the scripts</h3>
     <dl class="facts">
       <dt>Argument slots</dt><dd>${n.args}</dd>
@@ -180,7 +240,8 @@ async function openDetail(address) {
       ${n.return_type ? `<dt>Return type</dt><dd class="mono">${esc(n.return_type)}</dd>` : ""}
     </dl>
     ${shapes}
-    <h3>Parameters</h3>
+    ${inferredBlock(n)}
+    <h3>Parameters (by hand)</h3>
     ${params}
     <h3>Notes</h3>
     ${n.notes ? `<p class="notes">${esc(n.notes)}</p>` : `<p class="muted">None yet.</p>`}

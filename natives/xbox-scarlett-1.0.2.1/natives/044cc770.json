@@ -13,5 +13,26 @@
       "calls": 54
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 46,
+        "evidence": {
+          "struct pointer": 46
+        }
+      },
+      {
+        "type": "pointer",
+        "confidence": 1.0,
+        "samples": 46,
+        "evidence": {
+          "pointer": 46
+        }
+      }
+    ]
+  }
 }

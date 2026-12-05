@@ -13,5 +13,36 @@
       "calls": 10086
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 9111,
+        "slots": 2,
+        "from": "0x04bd3b00",
+        "from_share": 0.98,
+        "evidence": {
+          "native result": 8054,
+          "load": 1057
+        }
+      }
+    ],
+    "returns": {
+      "type": "16-byte value",
+      "samples": 2827,
+      "confidence": 0.99,
+      "passed_to": {
+        "native": "0x03c09d00",
+        "slot": 0,
+        "calls": 243
+      },
+      "evidence": {
+        "argument": 2797,
+        "vec_use": 30
+      }
+    }
+  }
 }

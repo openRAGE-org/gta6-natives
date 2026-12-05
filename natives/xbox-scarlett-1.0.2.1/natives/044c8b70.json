@@ -13,5 +13,119 @@
       "calls": 1823
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 1806,
+        "evidence": {
+          "struct pointer": 50,
+          "load": 1756
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1820,
+        "evidence": {
+          "int": 1718,
+          "int01": 73,
+          "load": 29
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.99,
+        "samples": 1757,
+        "evidence": {
+          "int": 1717,
+          "int01": 18,
+          "bool": 18,
+          "load": 4
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1755,
+        "evidence": {
+          "int": 1717,
+          "int01": 4,
+          "load": 34
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1821,
+        "evidence": {
+          "int": 1811,
+          "int01": 4,
+          "load": 6
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1823,
+        "evidence": {
+          "int": 1816,
+          "int01": 6,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1823,
+        "evidence": {
+          "int": 1819,
+          "int01": 3,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1823,
+        "evidence": {
+          "int": 1793,
+          "int01": 25,
+          "load": 5
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 1823,
+        "evidence": {
+          "int": 1699,
+          "int01": 124
+        }
+      }
+    ]
+  }
 }

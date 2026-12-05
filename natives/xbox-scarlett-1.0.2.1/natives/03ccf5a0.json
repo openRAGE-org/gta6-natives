@@ -13,5 +13,28 @@
       "calls": 860
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "pointer",
+        "confidence": 1.0,
+        "samples": 860,
+        "evidence": {
+          "pointer": 860
+        }
+      }
+    ],
+    "returns": {
+      "type": "bool",
+      "samples": 832,
+      "confidence": 1.0,
+      "evidence": {
+        "dropped": 829,
+        "stored": 2,
+        "bool_use": 1
+      }
+    }
+  }
 }

@@ -13,5 +13,35 @@
       "calls": 8
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "16-byte value",
+        "confidence": 0.0,
+        "samples": 2,
+        "slots": 2,
+        "evidence": {
+          "load": 2
+        }
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 7,
+        "evidence": {
+          "load": 7
+        }
+      }
+    ],
+    "returns": {
+      "type": "bool",
+      "samples": 8,
+      "confidence": 1.0,
+      "evidence": {
+        "bool_use": 8
+      }
+    }
+  }
 }

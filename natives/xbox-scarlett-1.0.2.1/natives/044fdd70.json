@@ -13,5 +13,89 @@
       "calls": 261
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 1,
+        "from": "0x04501320",
+        "from_share": 1.0,
+        "evidence": {
+          "native result": 1
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 1,
+        "slots": 2,
+        "evidence": {
+          "vector3": 1
+        }
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 1,
+        "evidence": {
+          "load": 1
+        }
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 1,
+        "evidence": {
+          "load": 1
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 37,
+        "slots": 2,
+        "evidence": {
+          "vector3": 37
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 69,
+        "slots": 2,
+        "evidence": {
+          "vector3": 5,
+          "load": 64
+        }
+      },
+      {
+        "type": "struct pointer",
+        "confidence": 1.0,
+        "samples": 191,
+        "evidence": {
+          "struct pointer": 44,
+          "load": 147
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.99,
+        "samples": 247,
+        "evidence": {
+          "int": 105,
+          "int01": 39,
+          "float": 1,
+          "load": 102
+        }
+      }
+    ]
+  }
 }

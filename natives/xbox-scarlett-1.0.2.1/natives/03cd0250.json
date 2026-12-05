@@ -13,5 +13,29 @@
       "calls": 298
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 298,
+        "from": "0x03ccfee0",
+        "from_share": 0.53,
+        "evidence": {
+          "native result": 190,
+          "load": 108
+        }
+      }
+    ],
+    "returns": {
+      "type": "bool",
+      "samples": 256,
+      "confidence": 1.0,
+      "evidence": {
+        "bool_use": 256
+      }
+    }
+  }
 }

@@ -13,5 +13,37 @@
       "calls": 94
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "vector3",
+        "confidence": 0.89,
+        "samples": 90,
+        "slots": 2,
+        "evidence": {
+          "vector3": 80,
+          "native result": 10
+        }
+      },
+      {
+        "type": "pointer",
+        "confidence": 1.0,
+        "samples": 94,
+        "evidence": {
+          "pointer": 94
+        }
+      }
+    ],
+    "returns": {
+      "type": "bool",
+      "samples": 94,
+      "confidence": 1.0,
+      "evidence": {
+        "dropped": 72,
+        "bool_use": 22
+      }
+    }
+  }
 }

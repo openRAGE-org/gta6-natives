@@ -13,5 +13,108 @@
       "calls": 199
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 28,
+        "slots": 2,
+        "from": "0x04467430",
+        "from_share": 0.73,
+        "evidence": {
+          "native result": 11,
+          "load": 17
+        }
+      },
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 45,
+        "slots": 2,
+        "from": "0x04467b80",
+        "from_share": 0.89,
+        "evidence": {
+          "native result": 18,
+          "load": 27
+        }
+      },
+      {
+        "type": "vector3",
+        "confidence": 0.92,
+        "samples": 172,
+        "slots": 2,
+        "evidence": {
+          "vector3": 159,
+          "native result": 13
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.98,
+        "samples": 193,
+        "evidence": {
+          "int": 186,
+          "native result": 2,
+          "float": 1,
+          "load": 4
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 193,
+        "evidence": {
+          "int": 173,
+          "load": 20
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 199,
+        "evidence": {
+          "int": 199
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 199,
+        "evidence": {
+          "int": 198,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 0.85,
+        "samples": 199,
+        "evidence": {
+          "int": 168,
+          "float": 30,
+          "load": 1
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 199,
+        "evidence": {
+          "int01": 174,
+          "int": 25
+        }
+      },
+      {
+        "type": "bool",
+        "confidence": 1.0,
+        "samples": 199,
+        "evidence": {
+          "int01": 199
+        }
+      }
+    ]
+  }
 }

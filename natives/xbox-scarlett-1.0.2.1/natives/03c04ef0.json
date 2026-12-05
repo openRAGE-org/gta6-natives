@@ -13,5 +13,117 @@
       "calls": 156
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "vector3",
+        "confidence": 1.0,
+        "samples": 156,
+        "slots": 2,
+        "evidence": {
+          "vector3": 156
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 156,
+        "evidence": {
+          "int": 156
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 156,
+        "evidence": {
+          "int": 156
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 156,
+        "evidence": {
+          "int": 156
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 156,
+        "evidence": {
+          "int": 156
+        }
+      },
+      {
+        "type": "int",
+        "confidence": 1.0,
+        "samples": 156,
+        "evidence": {
+          "int": 156
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 156,
+      "evidence": {
+        "stored": 85,
+        "dropped": 71
+      }
+    }
+  }
 }

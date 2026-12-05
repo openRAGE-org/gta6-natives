@@ -13,5 +13,36 @@
       "calls": 5
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "vector3",
+        "confidence": 0.8,
+        "samples": 5,
+        "slots": 2,
+        "evidence": {
+          "vector3": 4,
+          "native result": 1
+        }
+      },
+      {
+        "type": "bool",
+        "confidence": 1.0,
+        "samples": 5,
+        "evidence": {
+          "int01": 5
+        }
+      }
+    ],
+    "returns": {
+      "type": "bool",
+      "samples": 5,
+      "confidence": 1.0,
+      "evidence": {
+        "bool_use": 5
+      }
+    }
+  }
 }

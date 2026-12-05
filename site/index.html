@@ -48,7 +48,7 @@
     <section class="controls" aria-label="Search and filters">
       <div class="field grow">
         <label for="q">Search</label>
-        <input id="q" type="search" placeholder="Address or name, e.g. 0x04467430 or GET_" autocomplete="off" spellcheck="false">
+        <input id="q" type="search" placeholder="Address, name or types, e.g. 0x04467430, GET_ or (Vector3" autocomplete="off" spellcheck="false">
       </div>
       <div class="field">
         <label for="build">Build</label>
@@ -80,6 +80,7 @@
           <tr>
             <th scope="col"><button type="button" data-sort="address">Address</button></th>
             <th scope="col"><button type="button" data-sort="name">Name</button></th>
+            <th scope="col"><button type="button" data-sort="sig">Inferred</button></th>
             <th scope="col" class="num"><button type="button" data-sort="args">Args</button></th>
             <th scope="col" class="num"><button type="button" data-sort="returns">Returns</button></th>
             <th scope="col" class="num"><button type="button" data-sort="calls">Calls</button></th>
@@ -99,7 +100,8 @@
     <section class="about" id="about">
       <h2>About the data</h2>
       <p>A GTA VI script calls the game with the instruction <code>call_native</code>. Its operands are an <strong>address</strong> (the RVA of a function in the game's executable), the number of 8-byte <strong>argument slots</strong> and the number of <strong>result slots</strong>. One address names the same function in every script of a build.</p>
-      <p>That is all the script stores: <strong>no name, no hash and no parameter types.</strong> Names, parameters and notes on this site were worked out by people and are marked as such. Unknown means unknown.</p>
+      <p>That is all the script stores: <strong>no name, no hash and no parameter types.</strong> Names, parameters and notes on this site were worked out by people.</p>
+      <p>The <strong>inferred</strong> types are guesses made by a program (<code>tools/infer_types.py</code>): for every call it reads what the script puts on the stack for each argument (a float constant, a comparison, the address of a variable, the result of another native, …) and how the result is used afterwards, and counts this over all calls. A value of two slots is 16 bytes: a vector, or something else of that size; many natives pass such values to each other, which suggests 16-byte handles. A “?” or a low percentage means the evidence is thin.</p>
       <p>Data is kept per build, because it is not yet known whether addresses carry over between versions and platforms. It is released under CC0; the tools under GPL-3.0. No game files are stored or served here.</p>
       <p><a href="https://github.com/openRAGE-org/gta6-natives#data-format-format-1-nativesbuildnativesaddressjson">How to add a name</a> · <a href="https://github.com/openRAGE-org/gta6-natives">Repository</a></p>
       <p class="disclaimer">Not affiliated with Rockstar Games or Take-Two Interactive.</p>

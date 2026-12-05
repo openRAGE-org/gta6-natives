@@ -13,5 +13,42 @@
       "calls": 35
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
+      },
+      {
+        "type": "16-byte value",
+        "confidence": 0.0,
+        "samples": 35,
+        "slots": 2,
+        "evidence": {
+          "load": 35
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 29,
+      "evidence": {
+        "dropped": 17,
+        "stored": 12
+      }
+    }
+  }
 }

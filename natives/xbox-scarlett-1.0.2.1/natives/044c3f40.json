@@ -13,5 +13,20 @@
       "calls": 8
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 8,
+        "from": "0x03c09540",
+        "from_share": 0.5,
+        "evidence": {
+          "native result": 8
+        }
+      }
+    ]
+  }
 }

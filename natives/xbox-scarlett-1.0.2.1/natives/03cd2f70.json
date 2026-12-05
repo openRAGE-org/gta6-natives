@@ -13,5 +13,23 @@
       "calls": 2
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [],
+    "returns": {
+      "type": "float",
+      "samples": 2,
+      "confidence": 1.0,
+      "passed_to": {
+        "native": "0x04462720",
+        "slot": 5,
+        "calls": 1
+      },
+      "evidence": {
+        "float_use": 1,
+        "argument": 1
+      }
+    }
+  }
 }

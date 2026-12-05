@@ -13,5 +13,43 @@
       "calls": 130
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 62,
+        "slots": 2,
+        "from": "0x04467430",
+        "from_share": 0.43,
+        "evidence": {
+          "native result": 30,
+          "load": 32
+        }
+      },
+      {
+        "type": "native result",
+        "confidence": 1.0,
+        "samples": 95,
+        "slots": 2,
+        "from": "0x044677f0",
+        "from_share": 1.0,
+        "evidence": {
+          "native result": 52,
+          "load": 43
+        }
+      }
+    ],
+    "returns": {
+      "type": "bool",
+      "samples": 130,
+      "confidence": 0.99,
+      "evidence": {
+        "bool_use": 129,
+        "int_use": 1
+      }
+    }
+  }
 }

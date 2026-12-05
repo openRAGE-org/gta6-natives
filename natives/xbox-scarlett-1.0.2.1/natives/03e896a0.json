@@ -13,5 +13,25 @@
       "calls": 47
     }
   ],
-  "notes": ""
+  "notes": "",
+  "inferred": {
+    "method": "script-usage-2",
+    "params": [
+      {
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 47,
+        "evidence": {
+          "load": 47
+        }
+      }
+    ],
+    "returns": {
+      "type": "unknown",
+      "samples": 47,
+      "evidence": {
+        "stored": 47
+      }
+    }
+  }
 }
