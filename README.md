@@ -61,6 +61,7 @@ site/                           the website (plain HTML/CSS/JS, no build step)
 | `scripts` | number of scripts that call it | scanner |
 | `shapes` | every `(args, returns)` pair seen, with its count (one entry if consistent) | scanner |
 | `notes` | free text | by hand |
+| `status` | absent, or `"verified"` once a second person has checked the hand-written fields | by hand, in its own pull request |
 | `inferred` | guessed types per parameter and of the result, with confidence and evidence counts (see below) | `infer_types.py` |
 
 Re-running the scanner updates the counted fields and **keeps** `name`,
@@ -106,6 +107,20 @@ These are guesses: hand-written `params` and `return_type` always win.
 `tools/opcodes.json` is the opcode table (name and operand kinds by number)
 from OpenRAGE's `script6/opcodes.rs`; the scanner needs it for the instruction
 lengths. For a new build, add `builds/<id>.toml` and run the same three steps.
+
+## Contributing names and parameters
+
+Edit `natives/<build>/natives/<address>.json` (on the website: *Suggest a name or edit on GitHub*) and change
+only `name`, `params`, `return_type` and `notes`. `tools/check_edits.py` runs on every pull request:
+
+- hand-written fields must be valid (`name` in UPPER_SNAKE_CASE and unique in its build, at most one
+  `params` entry per argument slot);
+- generated fields (`args`, `calls`, `inferred`, ...) may only change in a rescan;
+- `"status": "verified"` is set in a **separate** pull request that changes nothing else of that native,
+  so the person who checks is not the person who wrote it.
+
+The website marks every native written by hand: **community** (not checked yet) or **verified**, with the
+last author, date and commit of a hand edit and everyone who made one, all taken from the git history.
 
 ## Website
 

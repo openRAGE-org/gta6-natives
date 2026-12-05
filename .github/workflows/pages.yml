@@ -22,9 +22,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # the site shows who edited a native, from the history
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Check the native files
+        run: python3 -I tools/check_edits.py ${{ github.event_name == 'pull_request' && format('--base origin/{0}', github.base_ref) || '' }}
       - name: Build
         run: python3 -I tools/build_site.py --out _site
       - name: Check the data
