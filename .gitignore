@@ -1,0 +1,11 @@
+# Never commit game data. Only derived facts (addresses, counts, names) belong here.
+*.#script
+*.rpf
+*.exe
+*.dll
+*.rsc
+*.bin
+scripts/
+extracted/
+game/
+__pycache__/

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "executable_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+  "matches_build": true,
+  "addresses": 6740,
+  "in_text": 6740,
+  "aligned_16": 6740,
+  "function_starts_in_pdata": 6738,
+  "not_function_starts": [
+    "0x03e8c580",
+    "0x03e926b0"
+  ],
+  "pdata_functions": 299257
+}

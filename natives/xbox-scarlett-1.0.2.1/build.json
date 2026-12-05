@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "id": "xbox-scarlett-1.0.2.1",
+  "game": "GTA VI",
+  "platform": "Xbox Series (Scarlett)",
+  "version": "1.0.2.1",
+  "executable": "game_scarlett_master.exe",
+  "executable_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+  "executable_size": 120181760,
+  "script_pack": "pack/story000/story000_script.rpf"
+}

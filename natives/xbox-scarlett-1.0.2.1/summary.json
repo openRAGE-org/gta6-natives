@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "build": "xbox-scarlett-1.0.2.1",
+  "scripts_scanned": 745,
+  "scripts_with_natives": 739,
+  "native_calls": 1309395,
+  "distinct_addresses": 6740,
+  "addresses_with_conflicting_shape": [],
+  "addresses_in_one_script_only": 2205,
+  "problems": []
+}

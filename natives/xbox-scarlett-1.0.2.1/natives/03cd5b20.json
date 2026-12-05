@@ -1,0 +1,17 @@
+{
+  "address": "0x03cd5b20",
+  "name": null,
+  "args": 5,
+  "returns": 0,
+  "params": [],
+  "calls": 1545,
+  "scripts": 131,
+  "shapes": [
+    {
+      "args": 5,
+      "returns": 0,
+      "calls": 1545
+    }
+  ],
+  "notes": ""
+}

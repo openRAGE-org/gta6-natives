@@ -1,0 +1,17 @@
+{
+  "address": "0x04bcfd40",
+  "name": null,
+  "args": 2,
+  "returns": 1,
+  "params": [],
+  "calls": 40,
+  "scripts": 17,
+  "shapes": [
+    {
+      "args": 2,
+      "returns": 1,
+      "calls": 40
+    }
+  ],
+  "notes": ""
+}

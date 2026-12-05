@@ -1,0 +1,17 @@
+{
+  "address": "0x04bc8770",
+  "name": null,
+  "args": 2,
+  "returns": 0,
+  "params": [],
+  "calls": 99,
+  "scripts": 30,
+  "shapes": [
+    {
+      "args": 2,
+      "returns": 0,
+      "calls": 99
+    }
+  ],
+  "notes": ""
+}
