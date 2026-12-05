@@ -77,9 +77,11 @@ function fillSelect(id, values, wanted) {
 
 function renderStats(summary) {
   const named = state.rows.filter((r) => r.name).length;
+  const verified = state.rows.filter((r) => r.flag === "verified").length;
   const items = [
     ["Natives", fmt.format(state.rows.length)],
     ["Named", `${fmt.format(named)}`],
+    ["Verified", `${fmt.format(verified)}`],
     ["Calls in scripts", summary ? fmt.format(summary.native_calls) : "\u2013"],
     ["Scripts scanned", summary ? fmt.format(summary.scripts_scanned) : "\u2013"],
   ];
@@ -96,6 +98,8 @@ function update(resetPage) {
     if (fr !== "" && r.returns !== +fr) return false;
     if (fn === "named" && !r.name) return false;
     if (fn === "unnamed" && r.name) return false;
+    if (fn === "hand" && !r.flag) return false;
+    if ((fn === "verified" || fn === "community") && r.flag !== fn) return false;
     if (!q) return true;
     return r.address.slice(2).includes(hex) || (r.name && r.name.toLowerCase().includes(q))
       || (q.includes("(") || q.includes("->")) && r.sig && r.sig.toLowerCase().includes(q);
@@ -124,7 +128,7 @@ function render() {
   const slice = state.view.slice(start, start + PAGE);
   $("rows").innerHTML = slice.map((r) => `<tr data-address="${r.address}">
       <td><a href="#${r.address}">${r.address}</a></td>
-      <td>${r.name ? `<span class="name">${esc(r.name)}</span>` : `<span class="unnamed">unknown</span>`}</td>
+      <td>${r.name ? `<span class="name">${esc(r.name)}</span>` : `<span class="unnamed">unknown</span>`}${flagBadge(r.flag)}</td>
       <td class="mono sig">${esc(r.sig || "")}</td>
       <td class="num">${r.args}</td>
       <td class="num">${r.returns}</td>
@@ -141,6 +145,25 @@ function render() {
   $("page-total").textContent = `of ${fmt.format(pages)}`;
   $("first").disabled = $("prev").disabled = state.page === 0;
   $("next").disabled = $("last").disabled = state.page >= pages - 1;
+}
+
+function row(address) {
+  return state.rows.find((r) => r.address === address);
+}
+
+function flagBadge(flag) {
+  if (flag === "verified") return ` <span class="flag flag-verified" title="Written by hand and checked by a second person">verified</span>`;
+  if (flag === "community") return ` <span class="flag flag-community" title="Written by hand, not verified yet">community</span>`;
+  return "";
+}
+
+function provenanceLine(n) {
+  const p = n.provenance;
+  if (!p) return "";
+  const others = (p.contributors || []).filter((a) => a !== p.author);
+  return `<p class="provenance">Last edited by hand by <strong>${esc(p.author)}</strong> on ${esc(p.date)} \u00b7 <a href="${REPO}/commit/${encodeURIComponent(p.commit)}" class="mono">${esc(p.commit.slice(0, 7))}</a>${
+    others.length ? `<br>Also by ${others.map(esc).join(", ")}` : ""}${
+    ` \u00b7 <a href="${REPO}/commits/main/natives/${encodeURIComponent(state.build)}/natives/${n.address.slice(2)}.json">history</a>`}</p>`;
 }
 
 // ---- Detail view
@@ -237,7 +260,8 @@ async function openDetail(address) {
   const edit = `${REPO}/edit/main/natives/${encodeURIComponent(state.build)}/natives/${file}.json`;
   body.innerHTML = `
     <h2 id="d-title">${n.name ? esc(n.name) : esc(n.address)}</h2>
-    <p class="sub">${n.name ? `<span class="mono">${esc(n.address)}</span> \u00b7 ` : "Name unknown \u00b7 "}build <code>${esc(state.build)}</code></p>
+    <p class="sub">${n.name ? `<span class="mono">${esc(n.address)}</span> \u00b7 ` : "Name unknown \u00b7 "}build <code>${esc(state.build)}</code>${flagBadge(row(n.address)?.flag)}</p>
+    ${provenanceLine(n)}
     <div class="signature">${esc(signature(n))}</div>
     ${!n.params?.length && n.inferred ? `<p class="muted small">Types in the signature are inferred; \u201c?\u201d marks a weak guess.</p>` : ""}
     <h3>Facts from the scripts</h3>
