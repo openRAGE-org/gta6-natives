@@ -9,3 +9,4 @@ scripts/
 extracted/
 game/
 __pycache__/
+_site/

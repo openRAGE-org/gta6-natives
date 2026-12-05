@@ -1,0 +1,61 @@
+name: Website
+
+# Builds the native database website and deploys it to GitHub Pages
+# (https://natives-db.openrage.dev) on every push to main.
+# Once: Settings → Pages → Source: GitHub Actions, custom domain
+# natives-db.openrage.dev; DNS: CNAME natives-db → openrage-org.github.io.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: python3 -I tools/build_site.py --out _site
+      - name: Check the data
+        run: |
+          python3 -I - <<'PY'
+          import json, pathlib
+          site = pathlib.Path("_site")
+          builds = json.loads((site / "data/builds.json").read_text())["builds"]
+          assert builds, "no build"
+          for b in builds:
+              idx = json.loads((site / "data" / b["id"] / "index.json").read_text())
+              files = {p.stem for p in (site / "data" / b["id"] / "natives").glob("*.json")}
+              missing = [r[0] for r in idx["natives"] if r[0][2:] not in files]
+              assert not missing, f"{b['id']}: no file for {missing[:5]}"
+              print(b["id"], len(idx["natives"]), "natives ok")
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

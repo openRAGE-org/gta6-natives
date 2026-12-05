@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTA VI native database · OpenRAGE</title>
+  <meta name="description" content="The natives that GTA VI scripts call: address, argument and return slots, how often and where they are used, and names as people work them out.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { var t = localStorage.getItem("openrage-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <svg aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#c2410c"/><path d="M7 10.5 16 6l9 4.5v11L16 26l-9-4.5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 10.5 16 15l9-4.5M16 15v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <span>GTA VI natives</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="https://openrage.dev/">OpenRAGE</a></li>
+          <li><a class="nav-icon" href="https://github.com/openRAGE-org/gta6-natives" aria-label="The database on GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <h1>GTA VI native database</h1>
+      <p class="lead">Every native function the GTA VI scripts call, found by scanning the scripts. Names and parameters are added by hand as people work them out.</p>
+      <dl class="stats" id="stats" aria-live="polite"></dl>
+    </section>
+
+    <section class="controls" aria-label="Search and filters">
+      <div class="field grow">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Address or name, e.g. 0x04467430 or GET_" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="build">Build</label>
+        <select id="build"></select>
+      </div>
+      <div class="field">
+        <label for="f-args">Args</label>
+        <select id="f-args"><option value="">any</option></select>
+      </div>
+      <div class="field">
+        <label for="f-returns">Returns</label>
+        <select id="f-returns"><option value="">any</option></select>
+      </div>
+      <div class="field">
+        <label for="f-named">Name</label>
+        <select id="f-named">
+          <option value="">any</option>
+          <option value="named">named</option>
+          <option value="unnamed">unnamed</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="result-line" id="result-line" aria-live="polite"></p>
+
+    <div class="table-wrap">
+      <table class="natives" id="table">
+        <thead>
+          <tr>
+            <th scope="col"><button type="button" data-sort="address">Address</button></th>
+            <th scope="col"><button type="button" data-sort="name">Name</button></th>
+            <th scope="col" class="num"><button type="button" data-sort="args">Args</button></th>
+            <th scope="col" class="num"><button type="button" data-sort="returns">Returns</button></th>
+            <th scope="col" class="num"><button type="button" data-sort="calls">Calls</button></th>
+            <th scope="col" class="num"><button type="button" data-sort="scripts">Scripts</button></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <nav class="pager" aria-label="Pages">
+      <button type="button" id="prev">Previous</button>
+      <span id="page-info"></span>
+      <button type="button" id="next">Next</button>
+    </nav>
+
+    <section class="about" id="about">
+      <h2>About the data</h2>
+      <p>A GTA VI script calls the game with the instruction <code>call_native</code>. Its operands are an <strong>address</strong> (the RVA of a function in the game's executable), the number of 8-byte <strong>argument slots</strong> and the number of <strong>result slots</strong>. One address names the same function in every script of a build.</p>
+      <p>That is all the script stores: <strong>no name, no hash and no parameter types.</strong> Names, parameters and notes on this site were worked out by people and are marked as such. Unknown means unknown.</p>
+      <p>Data is kept per build, because it is not yet known whether addresses carry over between versions and platforms. It is released under CC0; the tools under GPL-3.0. No game files are stored or served here.</p>
+      <p><a href="https://github.com/openRAGE-org/gta6-natives#data-format-format-1-nativesbuildnativesaddressjson">How to add a name</a> · <a href="https://github.com/openRAGE-org/gta6-natives">Repository</a></p>
+      <p class="disclaimer">Not affiliated with Rockstar Games or Take-Two Interactive.</p>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="d-title">
+    <form method="dialog" class="close-form"><button class="close" aria-label="Close">×</button></form>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">Part of <a href="https://openrage.dev/">OpenRAGE</a> · data CC0 · tools GPL-3.0</div>
+  </footer>
+</body>
+</html>

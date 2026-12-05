@@ -2,8 +2,8 @@
 
 A database of the **natives** that GTA VI scripts call: for each one its
 address, argument and return shape, how often and where it is used, and — as
-people work it out — a name, parameters and notes. A static website
-(`natives.openrage.dev`) is meant to be built from this data later.
+people work it out — a name, parameters and notes. The website
+[natives-db.openrage.dev](https://natives-db.openrage.dev) is built from this data.
 
 Status: first round. Addresses, counts and shapes are generated from the
 scripts; **no native has a name yet.**
@@ -43,7 +43,8 @@ natives/<build-id>/
   index.json                    compact table of all natives (for the website)
   natives/<address>.json        one file per native — the only files edited by hand
 docs/analysis-<build-id>.md     generated evaluation
-tools/                          scan_natives.py, verify_exe.py, analyze.py, opcodes.json
+tools/                          scan_natives.py, verify_exe.py, analyze.py, build_site.py, opcodes.json
+site/                           the website (plain HTML/CSS/JS, no build step)
 ```
 
 ### Data format (`format: 1`), `natives/<build>/natives/<address>.json`
@@ -87,6 +88,17 @@ python3 -I tools/analyze.py --build-id xbox-scarlett-1.0.2.1
 `tools/opcodes.json` is the opcode table (name and operand kinds by number)
 from OpenRAGE's `script6/opcodes.rs`; the scanner needs it for the instruction
 lengths. For a new build, add `builds/<id>.toml` and run the same three steps.
+
+## Website
+
+`site/` is a static page that reads the JSON files above. `tools/build_site.py`
+puts it together with the data into `_site/`; the workflow
+`.github/workflows/pages.yml` does that on every push to `main` and deploys it
+to GitHub Pages. To look at it locally:
+
+```bash
+python3 -I tools/build_site.py && python3 -m http.server -d _site 8000
+```
 
 ## What must never be in this repository
 
