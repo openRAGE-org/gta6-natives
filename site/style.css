@@ -1,3 +1,4 @@
+@charset "utf-8";
 /* GTA VI native database. Same tokens as openrage.dev. */
 
 :root {
@@ -93,8 +94,8 @@ table.natives { width: 100%; border-collapse: collapse; font-variant-numeric: ta
 .natives th button { font: inherit; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); background: none; border: 0; padding: 0; cursor: pointer; }
 .natives th button:hover { color: var(--text); }
 .natives th[aria-sort] button { color: var(--text); }
-.natives th[aria-sort="ascending"] button::after { content: " ▲"; font-size: 0.7em; }
-.natives th[aria-sort="descending"] button::after { content: " ▼"; font-size: 0.7em; }
+.natives th[aria-sort="ascending"] button::after { content: " \25b2 "; font-size: 0.7em; }
+.natives th[aria-sort="descending"] button::after { content: " \25bc "; font-size: 0.7em; }
 .natives tbody tr { cursor: pointer; }
 .natives tbody tr:hover, .natives tbody tr:focus-within { background: var(--bg-alt); }
 .natives td a { font-family: var(--mono); text-decoration: none; }
@@ -112,13 +113,25 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 .site-footer { border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; padding: 1.2rem 0; }
 
-dialog { width: min(720px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 1.5rem 1.75rem; box-shadow: var(--shadow); }
-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
-.close-form { position: absolute; right: 0.75rem; top: 0.75rem; }
-.close { font-size: 1.4rem; line-height: 1; width: 40px; height: 40px; padding: 0; }
-dialog h2 { margin: 0 2.5rem 0.25rem 0; font-family: var(--mono); font-size: 1.3rem; word-break: break-all; }
-dialog .sub { color: var(--text-muted); margin: 0 0 1rem; }
-dialog h3 { font-size: 1rem; margin: 1.25rem 0 0.4rem; }
+.panel {
+  position: fixed; top: 61px; right: 0; bottom: 0; z-index: 4;
+  width: min(560px, 100vw); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface); color: var(--text);
+  border-left: 1px solid var(--border); box-shadow: var(--shadow);
+  padding: 1.25rem 1.5rem 2rem;
+  transform: translateX(100%); transition: transform 0.2s ease;
+}
+.panel.open { transform: none; }
+@media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
+/* Wide screens: make room so the table is not covered. */
+@media (min-width: 1280px) {
+  body.panel-open main, body.panel-open .site-footer .wrap { margin-right: 560px; margin-left: max(0px, calc((100vw - 560px - var(--max)) / 2)); }
+}
+.panel .close { position: sticky; top: 0; float: right; margin: -0.25rem -0.5rem 0 0.5rem; font-size: 1.4rem; line-height: 1; width: 40px; height: 40px; padding: 0; }
+.panel h2 { margin: 0 0 0.25rem; font-family: var(--mono); font-size: 1.3rem; word-break: break-all; }
+.panel .sub { color: var(--text-muted); margin: 0 0 1rem; }
+.panel h3 { font-size: 1rem; margin: 1.25rem 0 0.4rem; }
+.natives tbody tr[aria-current] { background: var(--bg-alt); box-shadow: inset 3px 0 0 var(--accent); }
 .signature { background: var(--code-bg); border-radius: 8px; padding: 0.75rem 1rem; font-family: var(--mono); font-size: 0.9rem; overflow-x: auto; white-space: pre; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 0; }
 .facts dt { color: var(--text-muted); }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GTA VI native database · OpenRAGE</title>
+  <title>GTA VI native database &#xb7; OpenRAGE</title>
   <meta name="description" content="The natives that GTA VI scripts call: address, argument and return slots, how often and where they are used, and names as people work them out.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
@@ -101,20 +101,20 @@
       <h2>About the data</h2>
       <p>A GTA VI script calls the game with the instruction <code>call_native</code>. Its operands are an <strong>address</strong> (the RVA of a function in the game's executable), the number of 8-byte <strong>argument slots</strong> and the number of <strong>result slots</strong>. One address names the same function in every script of a build.</p>
       <p>That is all the script stores: <strong>no name, no hash and no parameter types.</strong> Names, parameters and notes on this site were worked out by people.</p>
-      <p>The <strong>inferred</strong> types are guesses made by a program (<code>tools/infer_types.py</code>): for every call it reads what the script puts on the stack for each argument (a float constant, a comparison, the address of a variable, the result of another native, …) and how the result is used afterwards, and counts this over all calls. A value of two slots is 16 bytes: a vector, or something else of that size; many natives pass such values to each other, which suggests 16-byte handles. A “?” or a low percentage means the evidence is thin.</p>
+      <p>The <strong>inferred</strong> types are guesses made by a program (<code>tools/infer_types.py</code>): for every call it reads what the script puts on the stack for each argument (a float constant, a comparison, the address of a variable, the result of another native, &#x2026;) and how the result is used afterwards, and counts this over all calls. A value of two slots is 16 bytes: a vector, or something else of that size; many natives pass such values to each other, which suggests 16-byte handles. A &#x201c;?&#x201d; or a low percentage means the evidence is thin.</p>
       <p>Data is kept per build, because it is not yet known whether addresses carry over between versions and platforms. It is released under CC0; the tools under GPL-3.0. No game files are stored or served here.</p>
-      <p><a href="https://github.com/openRAGE-org/gta6-natives#data-format-format-1-nativesbuildnativesaddressjson">How to add a name</a> · <a href="https://github.com/openRAGE-org/gta6-natives">Repository</a></p>
+      <p><a href="https://github.com/openRAGE-org/gta6-natives#data-format-format-1-nativesbuildnativesaddressjson">How to add a name</a> &#xb7; <a href="https://github.com/openRAGE-org/gta6-natives">Repository</a></p>
       <p class="disclaimer">Not affiliated with Rockstar Games or Take-Two Interactive.</p>
     </section>
   </main>
 
-  <dialog id="detail" aria-labelledby="d-title">
-    <form method="dialog" class="close-form"><button class="close" aria-label="Close">×</button></form>
+  <aside id="detail" class="panel" aria-labelledby="d-title" hidden>
+    <button type="button" class="close" id="detail-close" aria-label="Close details">&#xd7;</button>
     <div id="detail-body"></div>
-  </dialog>
+  </aside>
 
   <footer class="site-footer">
-    <div class="wrap">Part of <a href="https://openrage.dev/">OpenRAGE</a> · data CC0 · tools GPL-3.0</div>
+    <div class="wrap">Part of <a href="https://openrage.dev/">OpenRAGE</a> &#xb7; data CC0 &#xb7; tools GPL-3.0</div>
   </footer>
 </body>
 </html>

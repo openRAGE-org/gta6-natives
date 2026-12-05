@@ -76,8 +76,8 @@ function renderStats(summary) {
   const items = [
     ["Natives", fmt.format(state.rows.length)],
     ["Named", `${fmt.format(named)}`],
-    ["Calls in scripts", summary ? fmt.format(summary.native_calls) : "–"],
-    ["Scripts scanned", summary ? fmt.format(summary.scripts_scanned) : "–"],
+    ["Calls in scripts", summary ? fmt.format(summary.native_calls) : "\u2013"],
+    ["Scripts scanned", summary ? fmt.format(summary.scripts_scanned) : "\u2013"],
   ];
   $("stats").innerHTML = items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 }
@@ -99,7 +99,7 @@ function update(resetPage) {
   const { key, dir } = state.sort;
   state.view.sort((a, b) => {
     let x = a[key], y = b[key];
-    if (key === "name") { x = x || "￿"; y = y || "￿"; }
+    if (key === "name") { x = x || "\uffff"; y = y || "\uffff"; }
     return (x < y ? -1 : x > y ? 1 : 0) * dir || (a.address < b.address ? -1 : 1);
   });
   if (resetPage) state.page = 0;
@@ -129,6 +129,8 @@ function render() {
   $("result-line").textContent = state.view.length === state.rows.length
     ? `${fmt.format(state.rows.length)} natives`
     : `${fmt.format(state.view.length)} of ${fmt.format(state.rows.length)} natives`;
+  const open = location.hash.match(/^#(0x[0-9a-f]{8})$/i);
+  if (open) markRow(open[1].toLowerCase());
   $("page-info").textContent = `Page ${state.page + 1} of ${pages}`;
   $("prev").disabled = state.page === 0;
   $("next").disabled = state.page >= pages - 1;
@@ -181,7 +183,7 @@ const EVIDENCE = {
 };
 
 function evidenceText(ev) {
-  return Object.entries(ev || {}).map(([k, v]) => `${fmt.format(v)} × ${EVIDENCE[k] || k}`).join("; ");
+  return Object.entries(ev || {}).map(([k, v]) => `${fmt.format(v)} \u00d7 ${EVIDENCE[k] || k}`).join("; ");
 }
 
 function inferredBlock(n) {
@@ -191,12 +193,12 @@ function inferredBlock(n) {
   const rows = inf.params.map((p, i) => `<tr>
       <td>${i}</td>
       <td class="mono">${esc(ctype(p.type, p.slots || 1))}</td>
-      <td>${p.type === "unknown" ? "–" : pct(p.confidence)}</td>
+      <td>${p.type === "unknown" ? "\u2013" : pct(p.confidence)}</td>
       <td>${p.from ? `from <a class="mono" href="#${p.from}">${p.from}</a> (${pct(p.from_share)})<br>` : ""}<span class="muted">${esc(evidenceText(p.evidence)) || "no calls read"}</span></td>
     </tr>`).join("");
   const r = inf.returns;
   const ret = r ? `<p><strong>Result:</strong> <span class="mono">${esc(ctype(r.type, n.returns))}</span>${r.confidence != null && r.type !== "unknown" ? ` (${pct(r.confidence)})` : ""}${
-      r.passed_to ? ` · most often passed to <a class="mono" href="#${r.passed_to.native}">${r.passed_to.native}</a> as argument ${r.passed_to.slot}` : ""}<br><span class="muted">${esc(evidenceText(r.evidence)) || "no use read"}</span></p>` : "";
+      r.passed_to ? ` \u00b7 most often passed to <a class="mono" href="#${r.passed_to.native}">${r.passed_to.native}</a> as argument ${r.passed_to.slot}` : ""}<br><span class="muted">${esc(evidenceText(r.evidence)) || "no use read"}</span></p>` : "";
   return `<h3>Inferred from usage <span class="badge">guess</span></h3>
     <p class="muted small">Read from what the scripts pass and how they use the result. Not checked by a person.</p>
     ${inf.params.length ? `<table class="mini"><thead><tr><th>#</th><th>Type</th><th>Sure</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table>` : ""}
@@ -204,11 +206,11 @@ function inferredBlock(n) {
 }
 
 async function openDetail(address) {
-  const dlg = $("detail");
+  const panel = $("detail");
   const body = $("detail-body");
   const file = address.slice(2).toLowerCase();
-  body.innerHTML = `<p class="muted">Loading ${esc(address)}…</p>`;
-  if (!dlg.open) dlg.showModal();
+  body.innerHTML = `<p class="muted">Loading ${esc(address)}\u2026</p>`;
+  showPanel(address);
   let n;
   try {
     n = await getJSON(`data/${state.build}/natives/${file}.json`);
@@ -228,9 +230,9 @@ async function openDetail(address) {
   const edit = `${REPO}/edit/main/natives/${encodeURIComponent(state.build)}/natives/${file}.json`;
   body.innerHTML = `
     <h2 id="d-title">${n.name ? esc(n.name) : esc(n.address)}</h2>
-    <p class="sub">${n.name ? `<span class="mono">${esc(n.address)}</span> · ` : "Name unknown · "}build <code>${esc(state.build)}</code></p>
+    <p class="sub">${n.name ? `<span class="mono">${esc(n.address)}</span> \u00b7 ` : "Name unknown \u00b7 "}build <code>${esc(state.build)}</code></p>
     <div class="signature">${esc(signature(n))}</div>
-    ${!n.params?.length && n.inferred ? `<p class="muted small">Types in the signature are inferred; “?” marks a weak guess.</p>` : ""}
+    ${!n.params?.length && n.inferred ? `<p class="muted small">Types in the signature are inferred; \u201c?\u201d marks a weak guess.</p>` : ""}
     <h3>Facts from the scripts</h3>
     <dl class="facts">
       <dt>Argument slots</dt><dd>${n.args}</dd>
@@ -257,7 +259,36 @@ async function openDetail(address) {
 function onHash() {
   const m = location.hash.match(/^#(0x[0-9a-fA-F]{1,8})$/);
   if (m) openDetail("0x" + m[1].slice(2).padStart(8, "0").toLowerCase());
-  else if ($("detail").open) $("detail").close();
+  else hidePanel();
+}
+
+// The detail panel slides in from the right; the table stays usable beside it.
+function showPanel(address) {
+  const panel = $("detail");
+  panel.hidden = false;
+  requestAnimationFrame(() => panel.classList.add("open"));
+  document.body.classList.add("panel-open");
+  panel.scrollTop = 0;
+  markRow(address);
+}
+
+function hidePanel() {
+  const panel = $("detail");
+  if (panel.hidden) return;
+  panel.classList.remove("open");
+  document.body.classList.remove("panel-open");
+  markRow(null);
+  setTimeout(() => { if (!panel.classList.contains("open")) panel.hidden = true; }, 200);
+}
+
+function markRow(address) {
+  for (const tr of document.querySelectorAll("tr[aria-current]")) tr.removeAttribute("aria-current");
+  if (address) document.querySelector(`tr[data-address="${address}"]`)?.setAttribute("aria-current", "true");
+}
+
+function closeDetail() {
+  history.replaceState(null, "", location.pathname + location.search);
+  hidePanel();
 }
 
 // ---- Theme toggle (shared key with openrage.dev)
@@ -293,8 +324,9 @@ async function main() {
     const tr = ev.target.closest("tr[data-address]");
     if (tr && !ev.target.closest("a")) location.hash = tr.dataset.address;
   });
-  $("detail").addEventListener("close", () => {
-    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  $("detail-close").addEventListener("click", closeDetail);
+  addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && !$("detail").hidden) closeDetail();
   });
   addEventListener("hashchange", onHash);
 
@@ -304,7 +336,7 @@ async function main() {
     $("result-line").textContent = "The data could not be loaded.";
     return;
   }
-  for (const b of state.builds) $("build").add(new Option(`${b.version} · ${b.platform}`, b.id));
+  for (const b of state.builds) $("build").add(new Option(`${b.version} \u00b7 ${b.platform}`, b.id));
   const wanted = query.get("build");
   const id = state.builds.some((b) => b.id === wanted) ? wanted : state.builds[0].id;
   $("build").value = id;
