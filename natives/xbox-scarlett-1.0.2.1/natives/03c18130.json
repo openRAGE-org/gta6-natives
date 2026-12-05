@@ -15,7 +15,7 @@
   ],
   "notes": "",
   "inferred": {
-    "method": "script-usage-2",
+    "method": "script-usage-3",
     "params": [
       {
         "type": "unknown",
@@ -26,23 +26,12 @@
         }
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 128,
+        "type": "16-byte value",
+        "confidence": 0.0,
+        "samples": 7,
+        "slots": 2,
         "evidence": {
-          "struct pointer": 125,
-          "load": 3
-        }
-      },
-      {
-        "type": "int",
-        "confidence": 0.62,
-        "samples": 130,
-        "evidence": {
-          "int": 41,
-          "float": 35,
-          "int01": 15,
-          "load": 39
+          "load": 7
         }
       },
       {

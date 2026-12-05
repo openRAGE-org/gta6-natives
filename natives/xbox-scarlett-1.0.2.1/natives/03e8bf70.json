@@ -15,7 +15,7 @@
   ],
   "notes": "",
   "inferred": {
-    "method": "script-usage-2",
+    "method": "script-usage-3",
     "params": [
       {
         "type": "16-byte value",
@@ -27,11 +27,10 @@
         }
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 24,
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 16,
         "evidence": {
-          "struct pointer": 8,
           "load": 16
         }
       }

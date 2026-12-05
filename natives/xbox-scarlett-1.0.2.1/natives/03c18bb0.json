@@ -15,23 +15,21 @@
   ],
   "notes": "",
   "inferred": {
-    "method": "script-usage-2",
+    "method": "script-usage-3",
     "params": [
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 397,
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 335,
         "evidence": {
-          "struct pointer": 62,
           "load": 335
         }
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 564,
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 408,
         "evidence": {
-          "struct pointer": 156,
           "load": 408
         }
       },
