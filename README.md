@@ -109,3 +109,9 @@ people worked out themselves.
 - `returns` is a slot count in the scripts' use; the interpreter itself only
   tests it for non-zero.
 - Two addresses are no function start in `.pdata` (see `docs/`).
+
+## Licence
+
+- Data (`builds/`, `natives/`, `docs/`): [CC0 1.0](LICENSES/CC0-1.0.txt), public domain.
+- Tools (`tools/`): [GPL-3.0-only](LICENSES/GPL-3.0-only.txt). `tools/opcodes.json` is derived from
+  OpenRAGE's GPL-3.0 code (`script6/opcodes.rs`).
