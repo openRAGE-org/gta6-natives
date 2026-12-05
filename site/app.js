@@ -14,6 +14,7 @@ const state = {
   view: [],
   sort: { key: "calls", dir: -1 },
   page: 0,
+  startPage: null, // from ?page= until the first render
 };
 
 function esc(s) {
@@ -31,6 +32,8 @@ function readQuery() {
   const p = new URLSearchParams(location.search);
   $("q").value = p.get("q") || "";
   $("f-named").value = p.get("named") || "";
+  const pg = parseInt(p.get("page"), 10);
+  if (pg > 1) state.startPage = pg - 1;
   const s = p.get("sort");
   if (s) {
     const [key, dir] = s.split(":");
@@ -46,6 +49,7 @@ function writeQuery() {
     if ($(id).value) p.set(k, $(id).value);
   }
   if (!(state.sort.key === "calls" && state.sort.dir === -1)) p.set("sort", `${state.sort.key}:${state.sort.dir > 0 ? "asc" : "desc"}`);
+  if (state.page > 0) p.set("page", String(state.page + 1));
   const qs = p.toString();
   history.replaceState(null, "", (qs ? "?" + qs : location.pathname) + location.hash);
 }
@@ -103,6 +107,7 @@ function update(resetPage) {
     return (x < y ? -1 : x > y ? 1 : 0) * dir || (a.address < b.address ? -1 : 1);
   });
   if (resetPage) state.page = 0;
+  if (state.startPage != null) { state.page = state.startPage; state.startPage = null; }
   for (const th of document.querySelectorAll("th[scope=col]")) {
     const k = th.querySelector("button").dataset.sort;
     if (k === key) th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
@@ -131,9 +136,11 @@ function render() {
     : `${fmt.format(state.view.length)} of ${fmt.format(state.rows.length)} natives`;
   const open = location.hash.match(/^#(0x[0-9a-f]{8})$/i);
   if (open) markRow(open[1].toLowerCase());
-  $("page-info").textContent = `Page ${state.page + 1} of ${pages}`;
-  $("prev").disabled = state.page === 0;
-  $("next").disabled = state.page >= pages - 1;
+  $("page-input").value = state.page + 1;
+  $("page-input").max = pages;
+  $("page-total").textContent = `of ${fmt.format(pages)}`;
+  $("first").disabled = $("prev").disabled = state.page === 0;
+  $("next").disabled = $("last").disabled = state.page >= pages - 1;
 }
 
 // ---- Detail view
@@ -267,8 +274,7 @@ function showPanel(address) {
   const panel = $("detail");
   panel.hidden = false;
   requestAnimationFrame(() => panel.classList.add("open"));
-  document.body.classList.add("panel-open");
-  panel.scrollTop = 0;
+  $("panel-inner").scrollTop = 0;
   markRow(address);
 }
 
@@ -276,9 +282,44 @@ function hidePanel() {
   const panel = $("detail");
   if (panel.hidden) return;
   panel.classList.remove("open");
-  document.body.classList.remove("panel-open");
   markRow(null);
   setTimeout(() => { if (!panel.classList.contains("open")) panel.hidden = true; }, 200);
+}
+
+// Width of the panel: drag its left edge or use the arrow keys on it; remembered.
+function initResize() {
+  const panel = $("detail"), grip = $("panel-resize");
+  const clamp = (w) => Math.round(Math.max(320, Math.min(innerWidth - 120, w)));
+  const set = (w, save) => {
+    panel.style.setProperty("--panel-w", clamp(w) + "px");
+    grip.setAttribute("aria-valuenow", String(clamp(w)));
+    if (save) try { localStorage.setItem("natives-panel-width", String(clamp(w))); } catch (e) {}
+  };
+  const saved = parseInt((() => { try { return localStorage.getItem("natives-panel-width"); } catch (e) { return null; } })(), 10);
+  if (saved) set(saved, false);
+  grip.addEventListener("pointerdown", (ev) => {
+    ev.preventDefault();
+    grip.setPointerCapture(ev.pointerId);
+    panel.classList.add("resizing");
+    const move = (e) => set(document.documentElement.clientWidth - e.clientX, false);
+    const up = (e) => {
+      grip.removeEventListener("pointermove", move);
+      grip.removeEventListener("pointerup", up);
+      grip.removeEventListener("pointercancel", up);
+      panel.classList.remove("resizing");
+      set(document.documentElement.clientWidth - e.clientX, true);
+    };
+    grip.addEventListener("pointermove", move);
+    grip.addEventListener("pointerup", up);
+    grip.addEventListener("pointercancel", up);
+  });
+  grip.addEventListener("keydown", (ev) => {
+    const step = ev.shiftKey ? 96 : 32;
+    if (ev.key === "ArrowLeft") set(panel.offsetWidth + step, true);
+    else if (ev.key === "ArrowRight") set(panel.offsetWidth - step, true);
+    else return;
+    ev.preventDefault();
+  });
 }
 
 function markRow(address) {
@@ -311,8 +352,20 @@ async function main() {
   $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => update(true), 120); });
   for (const id of ["f-args", "f-returns", "f-named"]) $(id).addEventListener("change", () => update(true));
   $("build").addEventListener("change", () => loadBuild($("build").value));
-  $("prev").addEventListener("click", () => { state.page--; render(); scrollTo({ top: $("table").offsetTop - 80 }); });
-  $("next").addEventListener("click", () => { state.page++; render(); scrollTo({ top: $("table").offsetTop - 80 }); });
+  const goTo = (p) => {
+    const pages = Math.max(1, Math.ceil(state.view.length / PAGE));
+    state.page = Math.max(0, Math.min(pages - 1, p));
+    render();
+    writeQuery();
+    scrollTo({ top: $("table").offsetTop - 80 });
+  };
+  $("first").addEventListener("click", () => goTo(0));
+  $("prev").addEventListener("click", () => goTo(state.page - 1));
+  $("next").addEventListener("click", () => goTo(state.page + 1));
+  $("last").addEventListener("click", () => goTo(Infinity));
+  $("page-form").addEventListener("submit", (ev) => { ev.preventDefault(); goTo(parseInt($("page-input").value, 10) - 1 || 0); });
+  $("page-input").addEventListener("change", () => goTo(parseInt($("page-input").value, 10) - 1 || 0));
+  initResize();
   for (const b of document.querySelectorAll("th button")) {
     b.addEventListener("click", () => {
       const k = b.dataset.sort;
