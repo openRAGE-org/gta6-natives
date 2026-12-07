@@ -15,26 +15,24 @@
   ],
   "notes": "",
   "inferred": {
-    "method": "script-usage-2",
+    "method": "script-usage-3",
     "params": [
       {
         "type": "native result",
-        "confidence": 0.88,
-        "samples": 73,
+        "confidence": 1.0,
+        "samples": 72,
         "from": "0x03e85d40",
         "from_share": 1.0,
         "evidence": {
           "native result": 7,
-          "struct pointer": 1,
           "load": 65
         }
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 257,
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 73,
         "evidence": {
-          "struct pointer": 184,
           "load": 73
         }
       },

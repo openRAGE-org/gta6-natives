@@ -15,87 +15,57 @@
   ],
   "notes": "",
   "inferred": {
-    "method": "script-usage-2",
+    "method": "script-usage-3",
     "params": [
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 25,
-        "evidence": {
-          "struct pointer": 25
-        }
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 33,
-        "evidence": {
-          "struct pointer": 33
-        }
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 33,
-        "evidence": {
-          "struct pointer": 33
-        }
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 34,
-        "evidence": {
-          "struct pointer": 34
-        }
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 34,
-        "evidence": {
-          "struct pointer": 34
-        }
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 34,
-        "evidence": {
-          "struct pointer": 34
-        }
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 34,
-        "evidence": {
-          "struct pointer": 34
-        }
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 36,
-        "evidence": {
-          "struct pointer": 36
-        }
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 36,
-        "evidence": {
-          "struct pointer": 36
-        }
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
       },
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 41,
-        "evidence": {
-          "struct pointer": 41
-        }
+        "type": "unknown",
+        "confidence": 0.0,
+        "samples": 0
       },
       {
         "type": "48-byte value",

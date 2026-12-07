@@ -15,22 +15,15 @@
   ],
   "notes": "",
   "inferred": {
-    "method": "script-usage-2",
+    "method": "script-usage-3",
     "params": [
       {
-        "type": "struct pointer",
-        "confidence": 1.0,
-        "samples": 9,
+        "type": "16-byte value",
+        "confidence": 0.0,
+        "samples": 1,
+        "slots": 2,
         "evidence": {
-          "struct pointer": 9
-        }
-      },
-      {
-        "type": "bool",
-        "confidence": 1.0,
-        "samples": 9,
-        "evidence": {
-          "int01": 9
+          "load": 1
         }
       }
     ]
