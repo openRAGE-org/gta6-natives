@@ -217,3 +217,8 @@ button:disabled { opacity: 0.45; cursor: default; }
 .page-jump { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .page-jump input { width: 5.5rem; text-align: center; min-height: 40px; padding: 0.35rem 0.5rem; }
 .pager { flex-wrap: wrap; gap: 0.6rem; }
+
+.flag { display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem; border-radius: 999px; font: 600 0.7rem/1.6 var(--font); letter-spacing: 0.03em; text-transform: uppercase; vertical-align: middle; border: 1px solid currentColor; }
+.flag-community { color: var(--accent); }
+.flag-verified { color: var(--ok); }
+.provenance { font-size: 0.9rem; color: var(--text-muted); margin: -0.5rem 0 1rem; }
